@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Mini Agent · 你的思考搭档</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="会话侧栏">
+      <div class="brand"><span class="brand-mark">✳</span><span>mini<span class="brand-light">agent</span></span><button class="icon-button mobile-only" id="close-sidebar" aria-label="关闭会话列表">×</button></div>
+      <button class="new-chat" id="new-chat"><span class="plus">＋</span><span>新建对话</span><span class="new-shortcut">↗</span></button>
+      <div class="sidebar-heading">你的对话 <span>THIS SESSION</span></div>
+      <nav class="sessions" id="sessions" aria-label="本页会话"></nav>
+      <div class="sidebar-footer"><div class="avatar small">M</div><div><strong>本地工作空间</strong><small>仅在当前页面保留</small></div><span class="footer-dot"></span></div>
+    </aside>
+    <div class="backdrop" id="backdrop"></div>
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-button mobile-only menu-button" id="open-sidebar" aria-label="打开会话列表">☰</button>
+        <div class="top-title"><span class="top-spark">✳</span> Mini Agent <span class="top-divider"></span><span class="top-subtitle">你的思考搭档</span></div>
+        <div class="top-right"><span class="status-dot"></span><span>本地运行</span><button class="clear-button" id="clear-chat" title="新建会话">新对话 <span>↗</span></button></div>
+      </header>
+      <div class="conversation" id="conversation">
+        <div class="content">
+          <section class="welcome" id="welcome">
+            <div class="welcome-icon">✳</div>
+            <div class="eyebrow"><span></span> READY TO HELP</div>
+            <h1>你好，今天想<span>探索什么？</span></h1>
+            <p>从一个问题开始，剩下的交给我们一起完成。</p>
+            <div class="suggestions">
+              <button class="suggestion" data-prompt="帮我梳理一下这个项目的结构"><span class="suggestion-icon lavender">⌘</span><span><strong>了解项目</strong><small>梳理项目结构和主要功能</small></span><span class="suggestion-arrow">↗</span></button>
+              <button class="suggestion" data-prompt="帮我分析并解决一个代码问题"><span class="suggestion-icon peach">✧</span><span><strong>解决问题</strong><small>一起分析并解决代码难题</small></span><span class="suggestion-arrow">↗</span></button>
+              <button class="suggestion" data-prompt="请帮我规划下一步的开发任务"><span class="suggestion-icon mint">◷</span><span><strong>规划下一步</strong><small>把想法拆解成可执行的步骤</small></span><span class="suggestion-arrow">↗</span></button>
+              <button class="suggestion" data-prompt="帮我解释一段我不理解的代码"><span class="suggestion-icon yellow">◇</span><span><strong>学习新知识</strong><small>用简单的语言解释复杂概念</small></span><span class="suggestion-arrow">↗</span></button>
+            </div>
+          </section>
+          <div class="messages" id="messages" role="log" aria-live="polite" aria-label="对话消息"></div>
+        </div>
+      </div>
+      <div class="composer-wrap">
+        <div class="composer-inner">
+          <div class="global-error" id="global-error" role="alert" hidden></div>
+          <form class="composer" id="chat-form">
+            <label class="sr-only" for="message-input">输入消息</label>
+            <textarea id="message-input" rows="1" placeholder="输入你的问题，开启一段对话…" maxlength="100000"></textarea>
+            <div class="composer-bottom"><div class="composer-hint"><span class="input-spark">✳</span> 随时可以开始</div><button class="send-button" id="send-button" type="submit" aria-label="发送消息">↑</button></div>
+          </form>
+          <div class="disclaimer"><span>Enter 发送 · Shift + Enter 换行</span><span>内容仅保留在当前页面</span></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
