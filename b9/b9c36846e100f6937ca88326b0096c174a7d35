@@ -1,0 +1,14 @@
+.gitignore
+  h_dd8d087cb4bd55 7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.57-trip",
+  "base_commit_sha": "b9b9c36846e100f6937ca88326b0096c174a7d35",
+  "prompts": {},
+  "humans": {
+    "h_dd8d087cb4bd55": {
+      "author": "jiangxf <jiangxf@trip.com>"
+    }
+  }
+}
