@@ -123,6 +123,49 @@ class AgentTests(unittest.TestCase):
                          [("model_start", "正在请求模型"), ("reasoning_summary", "摘要"), ("text", "回答")])
         self.assertEqual(session.messages[-1]["content"], "回答")
 
+    def test_long_history_is_summarized_and_recent_turns_are_kept(self):
+        provider = ScriptedProvider([
+            ["Old work summary."],
+            ["Current answer."],
+        ])
+        session = AgentSession(provider, Path.cwd())
+        session.messages.extend([
+            {"role": "user", "content": "old request"},
+            {"role": "assistant", "content": "old details " * 20},
+            {"role": "user", "content": "recent request"},
+            {"role": "assistant", "content": "recent answer"},
+        ])
+        session._CONTEXT_LIMIT_CHARS = 100
+        session._CONTEXT_RETAIN_CHARS = 200
+
+        list(session.prompt("current request"))
+
+        summary_input, model_input = provider.inputs
+        self.assertEqual(summary_input[0]["role"], "system")
+        self.assertIn("old request", summary_input[1]["content"])
+        self.assertEqual(model_input[1]["content"], "Summary of earlier conversation:\nOld work summary.")
+        self.assertEqual(model_input[2]["content"], "recent request")
+        self.assertEqual(model_input[-1]["content"], "current request")
+
+    def test_failed_history_summary_does_not_change_session(self):
+        class FailingProvider:
+            def stream(self, messages, tools):
+                raise RuntimeError("summary failed")
+                yield  # Make this a generator.
+
+        session = AgentSession(FailingProvider(), Path.cwd())
+        session.messages.extend([
+            {"role": "user", "content": "old request"},
+            {"role": "assistant", "content": "old answer " * 20},
+        ])
+        session._CONTEXT_LIMIT_CHARS = 10
+        original = list(session.messages)
+
+        with self.assertRaisesRegex(RuntimeError, "summary failed"):
+            list(session.prompt("current request"))
+
+        self.assertEqual(session.messages, original)
+
     def test_responses_summary_delta_and_final_fallback(self):
         class FakeStream:
             def __init__(self, with_delta):

@@ -105,7 +105,7 @@ MiniCLI → AgentSession → Provider (Responses / Chat Completions / Demo)
 
 实现直接放在 `src` 目录：`cli.py` 负责交互，`agent.py` 负责会话循环，`provider.py` 对接模型，`tools.py` 实现工具，`skills.py` 和 `mcp_client.py` 处理工作区扩展，`static` 存放 Web 前端资源。
 
-会话保留内存中的对话历史；每轮调用模型、执行工具并把结果放回上下文，直至模型不再请求工具。CLI 消费文本和工具事件；每轮对话最多执行 8 轮工具调用。
+会话保留内存中的对话历史；上下文超过约 40000 字符时，会将较早的完整对话轮次摘要，并保留最近约 12000 字符的完整轮次，再继续调用模型。CLI 消费文本和工具事件；每轮对话最多执行 8 轮工具调用。
 
 | 工具 | 功能 |
 | --- | --- |
